@@ -4,86 +4,212 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - Virox Games Studio</title>
-    <link rel="icon" type="image/png" href="Logo-Only.png">
+    <link rel="icon" type="image/png" href="image/Logo-Only.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            try { if (localStorage.getItem('virox-lang') === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; } } catch (e) {}
+        })();
+    </script>
 </head>
-<body style="background-color: #030712; color: #ffffff; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0;">
+<body>
 
-    <!-- الهيدر العلوي -->
-    <header class="main-header" style="display: flex; justify-content: space-between; align-items: center; padding: 25px 80px; width: 100%; box-sizing: border-box; position: sticky; top: 0; background: rgba(3, 7, 18, 0.85); backdrop-filter: blur(12px); z-index: 1000;">
-        
-        <!-- الشعار واسم الشركة في أقصى اليسار -->
-        <a href="index.html" class="logo-container" style="display: flex; align-items: center; gap: 12px; text-decoration: none; position: relative; left: 200px;">
-            <img src="Logo-Only.png" alt="Virox Games Icon" style="width: 36px; height: 36px; object-fit: contain;">
-            <img src="Text-Only.png" alt="Virox Games Text" style="width: 105px; height: auto; object-fit: contain;">
-        </a>
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
 
-        <!-- الروابط وزر الترجمة في أقصى اليمين -->
-        <div style="display: flex; align-items: center; gap: 35px; position: relative; right: 350px;">
-            <nav class="nav-links" style="display: flex; gap: 30px;">
-                <a href="index.html#games" style="text-decoration: none; color: #94a3b8; font-weight: 600; font-size: 15px;">Games</a>
-                <a href="index.html#about" style="text-decoration: none; color: #94a3b8; font-weight: 600; font-size: 15px;">About</a>
-                <a href="index.html#contacts" style="text-decoration: none; color: #94a3b8; font-weight: 600; font-size: 15px;">Contacts</a>
-                <a href="privacy.html" style="text-decoration: none; color: #ffffff; font-weight: 600; font-size: 15px;">Privacy Policy</a>
+    <!-- الهيدر -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="image/Logo-Only.png" alt="Virox Games" class="brand-icon">
+                <img src="image/Text-Only.png" alt="Virox" class="brand-text">
+            </a>
+            <nav class="nav" id="siteNav">
+                <a href="index.html#games" class="nav-link" data-i18n="navGames">Games</a>
+                <a href="index.html#about" class="nav-link" data-i18n="navAbout">About</a>
+                <a href="index.html#contacts" class="nav-link" data-i18n="navContacts">Contacts</a>
+                <a href="privacy.html" class="nav-link active" data-i18n="navPrivacy">Privacy Policy</a>
+                <button type="button" class="lang-btn" id="langBtn">عربي</button>
             </nav>
-            <a href="#" class="lang-btn" style="background: rgba(255, 255, 255, 0.08); padding: 8px 20px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; text-decoration: none; font-size: 14px;">عربي</a>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
         </div>
     </header>
 
-    <!-- محتوى سياسة الخصوصية -->
-    <main style="max-width: 900px; margin: 80px auto 120px auto; padding: 0 40px; box-sizing: border-box;">
-        
-        <div style="background: rgba(10, 17, 40, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 28px; padding: 60px; backdrop-filter: blur(12px); box-shadow: 0 20px 45px rgba(0,0,0,0.4);">
-            
-            <span style="color: #38bdf8; font-size: 13px; letter-spacing: 2.5px; font-weight: bold; text-transform: uppercase;">Legal</span>
-            <h1 style="color: #ffffff; font-size: 42px; font-weight: 800; margin: 12px 0 10px 0;">Privacy Policy</h1>
-            <p style="color: #64748b; font-size: 14px; margin-bottom: 40px;">Last updated: September 19, 2026</p>
-
-            <div style="color: #94a3b8; font-size: 16px; line-height: 1.8; display: flex; flex-direction: column; gap: 25px;">
-                
-                <section>
-                    <h3 style="color: #ffffff; font-size: 20px; font-weight: 700; margin-bottom: 10px;">1. Introduction</h3>
-                    <p style="margin: 0;">
-                        At <strong>Virox Games</strong> ("we", "our", or "us"), we respect the privacy of our players. This Privacy Policy explains how we collect, use, and protect your information when you use our mobile games (including <strong>Bol Jump</strong>, <strong>Lex Ball</strong>) and visit our website.
-                    </p>
-                </section>
-
-                <section>
-                    <h3 style="color: #ffffff; font-size: 20px; font-weight: 700; margin-bottom: 10px;">2. Information We Collect</h3>
-                    <p style="margin: 0 0 10px 0;">
-                        We collect minimal information to ensure the proper functioning and improvement of our games:
-                    </p>
-                    <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-                        <li><strong>Non-Personal Data:</strong> Device type, operating system version, and anonymous analytics regarding gameplay and crash reports to fix bugs.</li>
-                        <li><strong>Advertising Identifiers:</strong> In accordance with Google Play policies, third-party advertising partners may use device identifiers to serve relevant ads.</li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h3 style="color: #ffffff; font-size: 20px; font-weight: 700; margin-bottom: 10px;">3. Children's Privacy</h3>
-                    <p style="margin: 0;">
-                        Our games are designed to be safe and enjoyable for a broad audience. We do not knowingly collect personal identifiable information from children under the age of 13.
-                    </p>
-                </section>
-
-                <section>
-                    <h3 style="color: #ffffff; font-size: 20px; font-weight: 700; margin-bottom: 10px;">4. Contact Us</h3>
-                    <p style="margin: 0;">
-                        If you have any questions or concerns about this Privacy Policy or our practices, please feel free to reach out to us directly via email at: 
-                        <a href="mailto:support.virox@gmail.com" style="color: #38bdf8; text-decoration: none; font-weight: 600;">support.virox@gmail.com</a>
-                    </p>
-                </section>
-
+    <main class="container">
+        <div class="page-hero reveal">
+            <div class="section-head">
+                <span class="eyebrow" data-i18n="legalTag">Legal</span>
+                <h1 class="section-title" data-i18n="pageTitleH">Privacy Policy</h1>
+                <p class="section-desc" data-i18n="pageDesc">How Virox Games collects, uses and protects your information.</p>
             </div>
-
         </div>
 
+        <article class="legal hud reveal">
+            <p class="updated" data-i18n="updated">Last updated: September 19, 2026</p>
+
+            <section>
+                <h2><span class="num">01</span><span data-i18n="h1">Introduction</span></h2>
+                <p data-i18n="p1">At <strong>Virox Games</strong> ("we", "our", or "us"), we respect the privacy of our players. This Privacy Policy explains how we collect, use, and protect your information when you use our mobile games (including <strong>Bol Jump</strong>, <strong>Lex Ball</strong>) and visit our website.</p>
+            </section>
+
+            <section>
+                <h2><span class="num">02</span><span data-i18n="h2">Information We Collect</span></h2>
+                <p data-i18n="p2">We collect minimal information to ensure the proper functioning and improvement of our games:</p>
+                <ul>
+                    <li data-i18n="li1"><strong>Non-Personal Data:</strong> Device type, operating system version, and anonymous analytics regarding gameplay and crash reports to fix bugs.</li>
+                    <li data-i18n="li2"><strong>Advertising Identifiers:</strong> In accordance with Google Play policies, third-party advertising partners may use device identifiers to serve relevant ads.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2><span class="num">03</span><span data-i18n="h3">Children's Privacy</span></h2>
+                <p data-i18n="p3">Our games are designed to be safe and enjoyable for a broad audience. We do not knowingly collect personal identifiable information from children under the age of 13.</p>
+            </section>
+
+            <section>
+                <h2><span class="num">04</span><span data-i18n="h4">Contact Us</span></h2>
+                <p><span data-i18n="p4">If you have any questions or concerns about this Privacy Policy or our practices, please feel free to reach out to us directly via email at:</span>
+                    <a href="mailto:support.virox@gmail.com">support.virox@gmail.com</a>
+                </p>
+            </section>
+        </article>
     </main>
 
     <!-- الفوتر -->
-    <footer style="text-align: center; padding: 45px; color: #64748b; font-size: 15px; border-top: 1px solid rgba(255, 255, 255, 0.05);">
-        <p>&copy; 2026 Virox Games. All rights reserved.</p>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="brand">
+                        <img src="image/Logo-Only.png" alt="Virox Games" class="brand-icon">
+                        <img src="image/Text-Only.png" alt="Virox" class="brand-text">
+                    </a>
+                    <p data-i18n="footerText">Bite-sized games, built with passion.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footerExplore">Explore</h4>
+                    <a href="index.html#games" data-i18n="navGames">Games</a>
+                    <a href="index.html#about" data-i18n="navAbout">About</a>
+                    <a href="index.html#contacts" data-i18n="navContacts">Contacts</a>
+                    <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footerPolicies">Game Policies</h4>
+                    <a href="Privacy-Policy/bol-jump/index.html">Bol Jump</a>
+                    <a href="Privacy-Policy/arrows-escape/index.html">Arrows Escape</a>
+                    <a href="Privacy-Policy/Color-Maze-Slide/index.html">Color Maze Slide</a>
+                    <a href="Privacy-Policy/Water-Sort-Puzzle/index.html">Water Sort Puzzle</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span data-i18n="rights">© 2026 Virox Games. All rights reserved.</span>
+                <a href="#" class="to-top" data-i18n="toTop">Back to top ↑</a>
+            </div>
+        </div>
     </footer>
 
+    <script>
+    (function () {
+        var T = {
+            en: {
+                pageTitle: "Privacy Policy - Virox Games Studio",
+                navGames: "Games", navAbout: "About", navContacts: "Contacts", navPrivacy: "Privacy Policy",
+                legalTag: "Legal", pageTitleH: "Privacy Policy",
+                pageDesc: "How Virox Games collects, uses and protects your information.",
+                updated: "Last updated: September 19, 2026",
+                h1: "Introduction",
+                p1: "At <strong>Virox Games</strong> (\"we\", \"our\", or \"us\"), we respect the privacy of our players. This Privacy Policy explains how we collect, use, and protect your information when you use our mobile games (including <strong>Bol Jump</strong>, <strong>Lex Ball</strong>) and visit our website.",
+                h2: "Information We Collect",
+                p2: "We collect minimal information to ensure the proper functioning and improvement of our games:",
+                li1: "<strong>Non-Personal Data:</strong> Device type, operating system version, and anonymous analytics regarding gameplay and crash reports to fix bugs.",
+                li2: "<strong>Advertising Identifiers:</strong> In accordance with Google Play policies, third-party advertising partners may use device identifiers to serve relevant ads.",
+                h3: "Children's Privacy",
+                p3: "Our games are designed to be safe and enjoyable for a broad audience. We do not knowingly collect personal identifiable information from children under the age of 13.",
+                h4: "Contact Us",
+                p4: "If you have any questions or concerns about this Privacy Policy or our practices, please feel free to reach out to us directly via email at:",
+                footerText: "Bite-sized games, built with passion.",
+                footerExplore: "Explore", footerPolicies: "Game Policies",
+                rights: "© 2026 Virox Games. All rights reserved.",
+                toTop: "Back to top ↑"
+            },
+            ar: {
+                pageTitle: "سياسة الخصوصية - Virox Games",
+                navGames: "الألعاب", navAbout: "من نحن", navContacts: "تواصل معنا", navPrivacy: "سياسة الخصوصية",
+                legalTag: "قانوني", pageTitleH: "سياسة الخصوصية",
+                pageDesc: "كيف تجمع Virox Games معلوماتك وتستخدمها وتحميها.",
+                updated: "آخر تحديث: 19 سبتمبر 2026",
+                h1: "مقدمة",
+                p1: "في <strong>Virox Games</strong> (\"نحن\")، نحترم خصوصية لاعبينا. توضح سياسة الخصوصية هذه كيف نجمع معلوماتك ونستخدمها ونحميها عند استخدامك لألعابنا على الهاتف (بما فيها <strong>Bol Jump</strong> و<strong>Lex Ball</strong>) وعند زيارة موقعنا.",
+                h2: "المعلومات التي نجمعها",
+                p2: "نجمع الحد الأدنى من المعلومات لضمان عمل ألعابنا بشكل صحيح وتحسينها:",
+                li1: "<strong>بيانات غير شخصية:</strong> نوع الجهاز، إصدار نظام التشغيل، وتحليلات مجهولة الهوية حول اللعب وتقارير الأعطال لإصلاح المشاكل.",
+                li2: "<strong>معرّفات الإعلانات:</strong> وفقاً لسياسات Google Play، قد يستخدم شركاء الإعلانات من جهات خارجية معرّفات الجهاز لعرض إعلانات مناسبة.",
+                h3: "خصوصية الأطفال",
+                p3: "ألعابنا مصممة لتكون آمنة وممتعة لجمهور واسع. نحن لا نجمع عن قصد أي معلومات شخصية تعريفية من الأطفال دون سن 13 عاماً.",
+                h4: "تواصل معنا",
+                p4: "إذا كان لديك أي سؤال أو استفسار حول سياسة الخصوصية هذه أو ممارساتنا، لا تتردد في مراسلتنا مباشرة عبر البريد الإلكتروني:",
+                footerText: "ألعاب صغيرة، مصنوعة بشغف.",
+                footerExplore: "استكشف", footerPolicies: "سياسات الألعاب",
+                rights: "© 2026 Virox Games. جميع الحقوق محفوظة.",
+                toTop: "العودة للأعلى ↑"
+            }
+        };
+
+        var root = document.documentElement;
+        var langBtn = document.getElementById('langBtn');
+
+        function applyLang(lang) {
+            var dict = T[lang];
+            root.lang = lang;
+            root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                var key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.innerHTML = dict[key];
+            });
+            langBtn.textContent = lang === 'ar' ? 'English' : 'عربي';
+            document.title = dict.pageTitle;
+        }
+
+        var current = 'en';
+        try { if (localStorage.getItem('virox-lang') === 'ar') current = 'ar'; } catch (e) {}
+        applyLang(current);
+
+        langBtn.addEventListener('click', function () {
+            current = current === 'en' ? 'ar' : 'en';
+            try { localStorage.setItem('virox-lang', current); } catch (e) {}
+            applyLang(current);
+        });
+
+        var toggle = document.getElementById('menuToggle');
+        var nav = document.getElementById('siteNav');
+        toggle.addEventListener('click', function () {
+            var open = nav.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', open);
+        });
+
+        document.querySelector('.to-top').addEventListener('click', function (e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(function (el) { io.observe(el); });
+        } else {
+            reveals.forEach(function (el) { el.classList.add('in'); });
+        }
+    })();
+    </script>
 </body>
 </html>
