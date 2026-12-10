@@ -1,354 +1,389 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+/* =========================================================
+   VIROX GAMES — Arcade HUD Theme
+   ========================================================= */
+:root {
+  --bg: #06070f;
+  --panel: rgba(16, 18, 38, 0.72);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #f4f5ff;
+  --muted: #9aa0c3;
+  --dim: #5f6488;
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+  --pink: #f43f5e;
+  --lime: #a3e635;
+  --grad: linear-gradient(90deg, var(--violet), var(--cyan));
+  --cut: 12px;
+  --font: 'Chakra Petch', 'Rubik', system-ui, sans-serif;
+  --font-body: 'Rubik', system-ui, sans-serif;
 }
 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
-  background: linear-gradient(135deg, #050b18, #0f172a, #1e1b4b);
-  color: #ffffff;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
   overflow-x: hidden;
+  line-height: 1.6;
 }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
 
-/* الهيدر بعرض الشاشة بالكامل مثل الموقع الإحترافي */
-.main-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 60px;
-  width: 100%;
-}
+/* العربي: التباعد بين الحروف يقطّع الكلمات */
+[dir="rtl"] * { letter-spacing: 0 !important; }
 
-.logo-container {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
+/* ---------- الخلفية: شبكة أركيد + توهج ---------- */
+.bg-grid {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 15%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 15%, transparent 70%);
+  opacity: 0.6;
 }
+.bg-glow {
+  position: fixed; z-index: -1; width: 520px; height: 520px;
+  border-radius: 50%; filter: blur(130px); pointer-events: none;
+}
+.bg-glow.g1 { background: var(--violet); top: -180px; left: -140px; opacity: 0.32; }
+.bg-glow.g2 { background: var(--cyan); bottom: -220px; right: -180px; opacity: 0.16; }
 
-.logo-icon {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-}
+.container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 28px; }
 
-.logo-text {
-  width: 110px;
-  height: auto;
-  object-fit: contain;
+/* ---------- الهيدر ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(6, 7, 15, 0.75);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 10px; direction: ltr; }
+.brand-icon { width: 34px; height: 34px; object-fit: contain; }
+.brand-text { width: 100px; height: auto; }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 30px;
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  font-family: var(--font); font-weight: 600; font-size: 15px;
+  color: var(--muted); padding: 8px 14px; position: relative; transition: color 0.25s;
 }
-
-.nav-links a {
-  text-decoration: none;
-  color: #94a3b8;
-  font-weight: 600;
-  font-size: 15px;
-  transition: color 0.3s;
+.nav-link::after {
+  content: ""; position: absolute; inset-inline: 14px; bottom: 2px; height: 2px;
+  background: var(--grad); transform: scaleX(0); transition: transform 0.3s;
 }
-
-.nav-links a:hover, .nav-links a.active {
-  color: #ffffff;
-}
+.nav-link:hover, .nav-link.active { color: var(--text); }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
 
 .lang-btn {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 8px 20px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-inline-start: 14px; font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  color: var(--text); background: rgba(255, 255, 255, 0.06); border: 0; cursor: pointer;
+  padding: 9px 20px; box-shadow: inset 0 0 0 1px var(--line-strong);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: background 0.25s;
 }
+.lang-btn:hover { background: rgba(139, 92, 246, 0.25); }
 
-/* قسم الهيرو بعرض واسع وموزع تماماً كالمرجع */
-.hero-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: 1400px;
-  margin: 30px auto;
-  padding: 0 60px;
+.menu-toggle {
+  display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-strong);
+  border-radius: 4px; color: var(--text); cursor: pointer;
 }
-
-.hero-content {
-  max-width: 650px;
+.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+  display: block; width: 18px; height: 2px; background: currentColor; position: relative;
 }
+.menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+.menu-toggle span::before { top: -6px; }
+.menu-toggle span::after { top: 6px; }
 
+/* ---------- الأزرار (زوايا مقطوعة = توقيع Virox) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--font); font-weight: 700; font-size: 15px; letter-spacing: 0.5px;
+  padding: 15px 30px; border: 0; cursor: pointer;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: transform 0.2s, filter 0.2s, background 0.2s;
+}
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+.btn-primary { background: var(--grad); color: #05060d; }
+.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.12); }
+.btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+.btn-disabled { background: rgba(255, 255, 255, 0.04); color: var(--dim); box-shadow: inset 0 0 0 1px var(--line); cursor: default; }
+
+/* ---------- الهيرو ---------- */
+.hero { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 40px; padding-block: 90px 70px; }
 .hero-tag {
-  font-size: 13px;
-  letter-spacing: 2px;
-  color: #38bdf8;
-  margin-bottom: 20px;
-  font-weight: bold;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font); font-size: 13px; font-weight: 600; letter-spacing: 3px;
+  color: var(--cyan); text-transform: uppercase;
+  padding: 7px 14px; border: 1px solid rgba(34, 211, 238, 0.3);
+  background: rgba(34, 211, 238, 0.06); margin-bottom: 26px;
 }
-
-.hero-content h1 {
-  font-size: 56px;
-  line-height: 1.1;
-  margin-bottom: 25px;
-  color: #ffffff;
-  font-weight: 800;
+.hero-tag .cursor { width: 8px; height: 14px; background: var(--cyan); animation: blink 1s steps(1) infinite; }
+.hero h1 {
+  font-family: var(--font); font-size: clamp(46px, 6.6vw, 86px);
+  line-height: 1.02; font-weight: 700; letter-spacing: -1px; margin-bottom: 26px;
 }
+.hero h1 .line { display: block; }
+.hero-desc { font-size: 18px; color: var(--muted); line-height: 1.8; margin-bottom: 38px; max-width: 560px; }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
 
-.hero-content p {
-  font-size: 17px;
-  color: #94a3b8;
-  line-height: 1.7;
-  margin-bottom: 35px;
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* حركة Glitch خاصة بـ Virox */
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after {
+  content: attr(data-text); position: absolute; top: 0; inset-inline-start: 0;
+  width: 100%; opacity: 0; pointer-events: none;
 }
+.glitch::before { color: var(--pink); animation: glitchA 4.5s infinite; }
+.glitch::after { color: var(--cyan); animation: glitchB 4.5s infinite; }
 
-.hero-buttons {
-  display: flex;
-  gap: 20px;
+/* شعار يدور حوله الألعاب */
+.hero-visual { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; margin-inline: auto; direction: ltr; }
+.orbit-ring { position: absolute; inset: 8%; border: 1px dashed rgba(255, 255, 255, 0.14); border-radius: 50%; }
+.orbit-ring.r2 { inset: 27%; border-style: solid; border-color: rgba(139, 92, 246, 0.28); }
+.core {
+  position: absolute; inset: 34%; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.55), rgba(34, 211, 238, 0.12) 60%, transparent 72%);
 }
-
-.btn-primary {
-  background: #2563eb;
-  color: #ffffff;
-  padding: 14px 32px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 15px;
-  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
-  transition: background 0.3s;
+.core img { width: 58%; filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.9)); animation: pulse 3s ease-in-out infinite; }
+.orbit { position: absolute; inset: 8%; animation: spin 40s linear infinite; }
+.orbit-item {
+  position: absolute; top: 50%; left: 50%; width: 22%; margin: -11%;
+  transform: rotate(var(--a)) translateX(227%) rotate(calc(var(--a) * -1));
 }
-
-.btn-primary:hover {
-  background: #1d4ed8;
+.orbit-item img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 24%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 22px rgba(139, 92, 246, 0.25);
+  animation: spin 40s linear infinite reverse;
 }
+.hero-visual:hover .orbit, .hero-visual:hover .orbit-item img { animation-play-state: paused; }
 
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  padding: 14px 32px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: background 0.3s;
+/* ---------- الشريط المتحرك ---------- */
+.ticker { border-block: 1px solid var(--line); background: rgba(139, 92, 246, 0.07); overflow: hidden; padding-block: 14px; direction: ltr; }
+.ticker-track { display: flex; width: max-content; animation: ticker 32s linear infinite; }
+.ticker-track span {
+  font-family: var(--font); font-weight: 700; font-size: 17px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--muted); padding-inline: 20px; white-space: nowrap;
 }
+.ticker-track .star { color: var(--cyan); padding-inline: 0; }
 
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
+/* ---------- إطار HUD (زوايا الشاشة) ---------- */
+.hud { position: relative; }
+.hud::before, .hud::after {
+  content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none;
+  border: 2px solid var(--accent, var(--cyan)); opacity: 0.75; transition: width 0.3s, height 0.3s, opacity 0.3s;
 }
+.hud::before { top: -1px; inset-inline-start: -1px; border-inline-end: 0; border-bottom: 0; }
+.hud::after { bottom: -1px; inset-inline-end: -1px; border-inline-start: 0; border-top: 0; }
+.hud:hover::before, .hud:hover::after { width: 34px; height: 34px; opacity: 1; }
 
-/* الأيقونات العائمة في اليمين بشكل متباعد وأنيق */
-.floating-games {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  position: relative;
+/* ---------- الإحصائيات ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-block: 70px 30px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 26px 24px; }
+.stat-label { font-family: var(--font); font-size: 12px; font-weight: 600; letter-spacing: 2.5px; color: var(--dim); text-transform: uppercase; }
+.stat-value { font-family: var(--font); font-size: 48px; font-weight: 700; line-height: 1.1; margin-block: 8px 4px; }
+.stat-desc { color: var(--muted); font-size: 14px; }
+
+/* ---------- عناوين الأقسام ---------- */
+.section { padding-block: 80px; }
+.section-head { margin-bottom: 44px; max-width: 720px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font); font-size: 13px; font-weight: 600; letter-spacing: 3px;
+  color: var(--cyan); text-transform: uppercase;
 }
+.eyebrow::before { content: "//"; color: var(--violet); }
+.section-title { font-family: var(--font); font-size: clamp(32px, 4.2vw, 50px); line-height: 1.1; font-weight: 700; margin-block: 12px 14px; }
+.section-desc { color: var(--muted); font-size: 17px; }
 
-.floating-icon {
-  width: 100px;
-  height: 100px;
-  background: rgba(15, 23, 42, 0.85);
-  border-radius: 24px;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 35px rgba(0,0,0,0.6);
-  animation: float 4s ease-in-out infinite;
-}
-
-.floating-icon:nth-child(2) {
-  animation-delay: 2s;
-  transform: translateY(20px);
-}
-
-.floating-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 16px;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(2deg);
-  }
-}
-
-/* قسم الإحصائيات بعرض واسع متناسق في الأسفل */
-.stats-section {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  width: 100%;
-  max-width: 1300px;
-  margin: 80px auto 50px auto;
-  padding: 0 60px;
-}
-
-.stat-card {
-  background: rgba(10, 17, 40, 0.75);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 40px;
-  border-radius: 20px;
-  text-align: center;
-  flex: 1;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-}
-
-.stat-card h3 {
-  font-size: 42px;
-  color: #ffffff;
-  margin-bottom: 8px;
-  font-weight: 800;
-}
-
-.stat-card p {
-  color: #94a3b8;
-  font-size: 15px;
-}
-
-/* الأقسام العامة */
-.games-section {
-  max-width: 1300px;
-  margin: 60px auto;
-  padding: 0 60px;
-  text-align: center;
-}
-
-.games-section h2 {
-  font-size: 28px;
-  margin-bottom: 30px;
-  font-weight: 700;
-}
-
-.games-grid {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-}
-
+/* ---------- كروت الألعاب ---------- */
 .game-card {
-  background: rgba(10, 17, 40, 0.85);
-  padding: 25px;
-  border-radius: 20px;
-  width: 260px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  text-align: center;
+  --accent: var(--cyan);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
-
-.game-icon {
-  width: 80px;
-  height: 80px;
-  border-radius: 16px;
-  margin-bottom: 15px;
-  object-fit: cover;
+.game-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px color-mix(in srgb, var(--accent) 18%, transparent);
 }
+.game-card.featured { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 22px; }
+.games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 
-.game-card h3 {
-  font-size: 18px;
-  margin-bottom: 8px;
+.game-art {
+  position: relative; overflow: hidden; margin: 12px; border-radius: 3px;
+  min-height: 230px; display: grid; place-items: center; background: #0a0b18;
 }
-
-.game-desc {
-  font-size: 13px;
-  color: #94a3b8;
-  margin-bottom: 15px;
+.featured .game-art { min-height: 360px; }
+.art-bg {
+  position: absolute; inset: -30px; background-size: cover; background-position: center;
+  filter: blur(30px) saturate(1.5); opacity: 0.55; transform: scale(1.1);
 }
-
-.game-link {
-  color: #38bdf8;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
+.art-icon {
+  position: relative; width: 42%; max-width: 200px; aspect-ratio: 1; object-fit: cover; border-radius: 22%;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition: transform 0.5s;
 }
+.game-card:hover .art-icon { transform: translateY(-6px) rotate(-4deg) scale(1.05); }
 
-footer {
-  text-align: center;
-  padding: 40px;
-  color: #64748b;
-  font-size: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  margin-top: 80px;
+.game-body { padding: 30px 34px 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.featured .game-body { padding: 40px 44px; }
+.game-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.level {
+  font-family: var(--font); font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  color: #05060d; background: var(--accent); padding: 4px 12px; direction: ltr;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 2px;
+}
+.status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.status.live { color: var(--lime); border-color: rgba(163, 230, 53, 0.35); }
+.status.live .dot { background: var(--lime); animation: ping 1.6s infinite; }
+.genre { color: var(--accent); font-size: 14px; font-weight: 600; }
+.game-title { font-family: var(--font); font-size: 28px; line-height: 1.15; font-weight: 700; }
+.featured .game-title { font-size: 38px; }
+.game-desc { color: var(--muted); font-size: 16px; line-height: 1.8; }
+.game-actions { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- من نحن ---------- */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.about-text p { color: var(--muted); font-size: 17px; line-height: 1.85; margin-bottom: 18px; }
+.about-text strong { color: var(--text); }
+.values { display: grid; gap: 16px; }
+.value { display: flex; gap: 20px; padding: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.value-num { font-family: var(--font); font-size: 30px; font-weight: 700; line-height: 1; min-width: 48px; }
+.value h3 { font-family: var(--font); font-size: 19px; margin-bottom: 6px; }
+.value p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+/* ---------- التواصل ---------- */
+.contact-panel {
+  position: relative; overflow: hidden; padding: 56px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(34, 211, 238, 0.07));
+  border: 1px solid var(--line-strong); border-radius: 4px;
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center;
+}
+.contact-panel::after {
+  content: "V"; position: absolute; inset-inline-end: -30px; top: -150px;
+  font-family: var(--font); font-weight: 700; font-size: 460px; line-height: 1;
+  color: #fff; opacity: 0.035; pointer-events: none;
+}
+.contact-panel .section-desc { margin-bottom: 30px; }
+.contact-cards { display: grid; gap: 14px; position: relative; z-index: 1; }
+.contact-card { background: rgba(6, 7, 15, 0.65); border: 1px solid var(--line); border-radius: 4px; padding: 22px 24px; }
+.contact-card .label { font-family: var(--font); font-size: 12px; font-weight: 600; letter-spacing: 2.5px; color: var(--cyan); text-transform: uppercase; display: block; margin-bottom: 8px; }
+.contact-card .big { font-family: var(--font); font-size: 19px; font-weight: 700; word-break: break-all; direction: ltr; display: inline-block; }
+.contact-card a.big:hover { color: var(--cyan); }
+.contact-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+/* ---------- صفحة الخصوصية ---------- */
+.page-hero { padding-block: 70px 30px; text-align: center; }
+.page-hero .section-head { margin-inline: auto; }
+.legal { max-width: 860px; margin-inline: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 50px; }
+.legal .updated { font-family: var(--font); color: var(--dim); font-size: 14px; margin-bottom: 10px; }
+.legal section { padding-block: 26px; border-top: 1px solid var(--line); }
+.legal h2 { font-family: var(--font); font-size: 21px; margin-bottom: 12px; display: flex; gap: 12px; align-items: baseline; }
+.legal h2 .num { color: var(--cyan); font-size: 14px; direction: ltr; }
+.legal p, .legal li { color: var(--muted); font-size: 16px; line-height: 1.85; }
+.legal ul { padding-inline-start: 22px; display: grid; gap: 8px; margin-top: 10px; }
+.legal strong { color: var(--text); }
+.legal a { color: var(--cyan); font-weight: 600; }
+
+/* ---------- الفوتر ---------- */
+.site-footer { border-top: 1px solid var(--line); margin-top: 80px; padding-block: 56px 30px; background: rgba(6, 7, 15, 0.6); }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
+.footer-about p { color: var(--muted); font-size: 15px; margin-top: 16px; max-width: 320px; }
+.footer-col h4 { font-family: var(--font); font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 16px; }
+.footer-col a { display: block; color: var(--muted); font-size: 15px; padding-block: 5px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--cyan); }
+.footer-bottom {
+  margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  color: var(--dim); font-size: 14px;
+}
+.to-top { font-family: var(--font); font-weight: 600; color: var(--muted); transition: color 0.2s; }
+.to-top:hover { color: var(--cyan); }
+
+/* ---------- ظهور العناصر عند النزول ---------- */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- الحركات ---------- */
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.7); }
+  100% { box-shadow: 0 0 0 9px rgba(163, 230, 53, 0); }
+}
+@keyframes glitchA {
+  0%, 90%, 100% { opacity: 0; transform: none; }
+  91% { opacity: 0.85; transform: translate(-4px, 1px); clip-path: inset(8% 0 58% 0); }
+  93% { opacity: 0.85; transform: translate(3px, -1px); clip-path: inset(62% 0 8% 0); }
+  95% { opacity: 0; }
+}
+@keyframes glitchB {
+  0%, 90%, 100% { opacity: 0; transform: none; }
+  92% { opacity: 0.85; transform: translate(4px, -1px); clip-path: inset(40% 0 30% 0); }
+  94% { opacity: 0.85; transform: translate(-3px, 1px); clip-path: inset(15% 0 65% 0); }
+  96% { opacity: 0; }
 }
 
 /* =========================================================
-   أكواد التجاوب مع شاشات الهواتف (Media Queries) - الإضافة الجديدة
+   التجاوب مع الهواتف والتابلت
    ========================================================= */
-@media screen and (max-width: 768px) {
-  /* ترتيب الهيدر ليكون عمودياً بدل التداخل */
-  .main-header {
-    flex-direction: column !important;
-    padding: 15px 20px !important;
-    gap: 20px !important;
+@media (max-width: 900px) {
+  .menu-toggle { display: inline-flex; }
+  .nav {
+    display: none; position: absolute; top: 76px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 2px;
+    background: rgba(6, 7, 15, 0.97); border-bottom: 1px solid var(--line);
+    padding: 12px 24px 22px;
   }
-  
-  /* تجميع الروابط بشكل مرتب بحيث لا تخرج من الشاشة */
-  .nav-links {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 15px !important;
-  }
-  
-  .main-header > div {
-    flex-direction: column !important;
-    gap: 15px !important;
-    margin: 0 !important;
-  }
+  .nav.open { display: flex; }
+  .nav-link { padding: 12px 4px; }
+  .nav-link::after { display: none; }
+  .lang-btn { margin: 10px 0 0; align-self: flex-start; }
 
-  /* ترتيب قسم الهيرو (العنوان والأيقونات) ليكون عمودياً */
-  .hero-section {
-    flex-direction: column !important;
-    padding: 0 20px !important;
-    margin: 20px auto !important;
-    text-align: center !important;
-    gap: 40px !important;
-  }
-  
-  /* تصغير حجم خط العنوان الرئيسي حتى لا يكسر الشاشة */
-  .hero-content h1 {
-    font-size: 34px !important;
-    line-height: 1.3 !important;
-  }
-  
-  /* توسيط الأزرار */
-  .hero-buttons {
-    justify-content: center !important;
-    flex-wrap: wrap !important;
-  }
-  
-  /* ترتيب بطاقات الإحصائيات (10B, 200+) فوق بعضها */
-  .stats-section {
-    flex-direction: column !important;
-    padding: 0 20px !important;
-    margin: 40px auto !important;
-    gap: 15px !important;
-  }
-  
-  /* جعل كل بطاقة تأخذ عرض الشاشة بالكامل */
-  .stat-card {
-    width: 100% !important;
-    padding: 25px !important;
-  }
-  
-  /* ترتيب شبكة الألعاب بشكل عمودي */
-  .games-section {
-    padding: 0 20px !important;
-  }
-  
-  .games-grid {
-    flex-direction: column !important;
-    align-items: center !important;
-  }
-  
-  .game-card {
-    width: 100% !important;
-    max-width: 320px !important;
-  }
+  .hero { grid-template-columns: 1fr; text-align: center; padding-block: 50px 40px; gap: 50px; }
+  .hero-desc { margin-inline: auto; }
+  .hero-buttons { justify-content: center; }
+  .hero-visual { max-width: 330px; }
+
+  .stats { grid-template-columns: repeat(2, 1fr); padding-top: 40px; }
+  .game-card.featured { grid-template-columns: 1fr; }
+  .featured .game-art { min-height: 260px; }
+  .games-grid { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; gap: 36px; }
+  .contact-panel { grid-template-columns: 1fr; padding: 36px 26px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-about { grid-column: 1 / -1; }
+  .legal { padding: 34px 24px; }
+}
+
+@media (max-width: 520px) {
+  .container { padding-inline: 18px; }
+  .section { padding-block: 60px; }
+  .stat { padding: 20px 16px; }
+  .stat-value { font-size: 36px; }
+  .game-body, .featured .game-body { padding: 22px 22px 28px; }
+  .featured .game-title { font-size: 30px; }
+  .hero-buttons .btn, .contact-panel .btn { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
 }
