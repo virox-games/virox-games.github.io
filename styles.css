@@ -153,7 +153,12 @@ a { color: inherit; text-decoration: none; }
   background: radial-gradient(circle, rgba(139, 92, 246, 0.55), rgba(34, 211, 238, 0.12) 60%, transparent 72%);
 }
 .core img { width: 58%; filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.9)); animation: pulse 3s ease-in-out infinite; }
-.orbit { position: absolute; inset: 8%; animation: spin 40s linear infinite; }
+.orbit {
+  position: absolute; inset: 8%;
+  animation: spin 40s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
 .orbit-item {
   position: absolute; top: 50%; left: 50%; width: 22%; margin: -11%;
   transform: rotate(var(--a)) translateX(227%) rotate(calc(var(--a) * -1));
@@ -163,8 +168,9 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 22px rgba(139, 92, 246, 0.25);
   animation: spin 40s linear infinite reverse;
+  will-change: transform;
+  backface-visibility: hidden;
 }
-.hero-visual:hover .orbit, .hero-visual:hover .orbit-item img { animation-play-state: paused; }
 
 /* ---------- الشريط المتحرك ---------- */
 .ticker { border-block: 1px solid var(--line); background: rgba(139, 92, 246, 0.07); overflow: hidden; padding-block: 14px; direction: ltr; }
@@ -320,7 +326,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- الحركات ---------- */
 @keyframes blink { 50% { opacity: 0; } }
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @keyframes ping {
